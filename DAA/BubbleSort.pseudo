@@ -1,0 +1,9 @@
+BubbleSort iterative method
+
+
+BubbleSort(A,n)
+    for i <- i to n-1
+        for j <- 1 to n-1
+            if A[j] > A[j+1]
+                A[j] <--> A[j+1]
+

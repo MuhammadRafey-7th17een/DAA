@@ -1,0 +1,43 @@
+FindDistinctElements(A, B)
+    i ← 1
+    j ← 1
+    n1 ← length(A)       // Last index = n1
+    n2 ← length(B)       // Last index = n2
+    C ← emptyList
+
+    
+    while i <= n1 AND j <= n2
+        
+        //Duplicate skip
+        while i + 1 <= n1 AND A[i] = A[i+1]
+            i ← i + 1
+
+        while j + 1 <= n2 AND B[j] = B[j+1]
+            j ← j + 1
+        //Same skip
+        if A[i] = B[j]
+            i ← i + 1
+            j ← j + 1
+        //Appending while sorting
+        else if A[i] < B[j]
+            append A[i] to C
+            i ← i + 1
+        
+        else
+            append B[j] to C
+            j ← j + 1
+
+    //Removing of duplicate + append
+    while i <= n1
+        while i + 1 <= n1 AND A[i] = A[i+1]
+            i ← i + 1
+        append A[i] to C
+        i ← i + 1
+    //Removing of duplicate +  append
+    while j <= n2
+        while j + 1 <= n2 AND B[j] = B[j+1]
+            j ← j + 1
+        append B[j] to C
+        j ← j + 1
+
+    return C

@@ -1,0 +1,25 @@
+Divide and Conquer Approach
+
+1 → Divide 
+2 → Perform operation | Conquer
+3 → Combine 
+
+Suppose we divide the sub-problem into (1/b)
+If we take D(n) time to divide  into sub problems
+C(n)  time to combine the solution 
+
+T(n) {
+        O(n) n <= c
+        aT(n/b) + D(n) + C(n)  otherwise 
+    }
+
+Theorm →    aT(⌈n/b⌉) + O(nᵈ) for(constants a>0, b>1, d>= 0)
+            aT(n/b) + f(n)
+
+
+cases:
+            O(nᵈ) if d>logba
+    T(n) =  O(nᵈlogn) if d = logba
+            O(n^logba) if  d<logba
+
+    

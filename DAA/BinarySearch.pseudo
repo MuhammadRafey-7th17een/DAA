@@ -1,0 +1,29 @@
+BinraySearch interative method
+
+BinraySearch(A,key,low,high)
+    
+    mid <- ⌊(low+high)/2⌋                     ....1
+
+    while A[mid] != key AND low <= high       ... logn
+
+            if A[mid] < key                   ... logn -1
+                low <- mid + 1                 ... logn -1
+            else
+                high <- mid - 1                 ... logn -1
+
+            mid <- (low+high)/2                  ... logn -1
+
+
+    if(low<=high)                                  ...1
+        return true                                ...1
+    else 
+        return false                                ...1
+
+
+T(n) = 1 + logn + logn - 1 + logn -1 + logn -1 + logn -1 + 1 +1 +1 
+T(n) = 4 + logn + logn + logn + logn + logn -4
+T(n) = 5logn 
+
+Best O(1)
+Worst O(logn)
+

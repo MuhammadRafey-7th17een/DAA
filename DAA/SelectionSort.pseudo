@@ -1,0 +1,14 @@
+SelectionSort iterative method
+
+SelectionSort(A,n)
+    for i <- 1 to n-1               n
+        small <- i                  n 
+        for j <- i+1 to n           n(n)
+            if(A[small] > A[j])     n(n)
+                small = j           n(n)
+        A[i] <--> A[small]          n
+
+    
+T(n) = n + n n^2 + n^2 + n^2 + n 
+T(n) = 3n^2 + 3n
+Best O(n^2)

@@ -1,0 +1,32 @@
+Three methods to Solve Recurence
+
+1 → Iterative method
+2 → Subsitutin method
+3 → Master theorm 
+
+
+            Iterative method
+
+Example 1
+T(n) = T(n-1) + n → A   base case T(1) = 1
+
+put n = n-1 in A 
+T(n-1) = T(n-2) + n-1 
+put in A 
+T(n) = T(n-2) + (n-1) + n → B 
+put n = n-2 in A 
+T(n) = T(n-3) + n-2
+put in B 
+T(n) = T(n-3) + (n-2) + (n-1) + n 
+.
+.
+.
+T(n) = T(1) + 2 + 3 + ... + n 
+T(n) = 1 + 2 + 3 + ... + n 
+T(n) = n(n+1)/2  → (sum of first n natural numbers)
+T(n) = n²/2 + n/2
+
+O(n²)
+
+
+

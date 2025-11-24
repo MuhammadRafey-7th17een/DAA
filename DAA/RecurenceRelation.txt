@@ -1,0 +1,6 @@
+
+Three methods to Solve Recurence
+
+1 → Iterative method
+2 → Subsitutin method
+3 → Master theorm 

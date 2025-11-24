@@ -1,0 +1,21 @@
+LinearSearch iterative method
+
+LinearSearch(A,key,n)
+    i <- 1                                ...1
+    while(A[i] != key AND i <= n)         ...n
+        i <- i +1                         ... n-1
+    
+    if(i <= n)                            ...1
+        return true                       ...1
+    else                                  
+        return false                      ...1
+
+
+T(n) = 1 + n + n-1 + 1 +1 +1 
+T(n) = 2n + 3
+
+Best case O(1)
+Worst case O(n)
+
+
+

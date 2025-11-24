@@ -1,0 +1,261 @@
+Q#1
+T(n) = 3T(n/4) + nlogn
+
+Theorem → aT(n/b) + O(nᵈ)
+a = 3
+b = 4
+O(nᵈ) = nlogn = f(n)
+d = 1 
+
+logba → log4,3 = 0.792 
+d>logba
+
+T(n) = O(nᵈ)
+since O(n) = f(n)
+T(n) = O(f(n))
+T(n) = O(nlogn)
+
+Q#2
+
+T(n) = 4T(n/2) + n³
+
+Theorem → aT(n/b) + O(nᵈ)   a>0;b>1;d>=0
+here 
+a = 4
+b = 2 
+O(nᵈ) = n³ = f(n)
+d = 3 
+
+logba → log2,4 = 2 
+d>2
+
+T(n) = O(nᵈ)
+since O(nᵈ) = f(n)
+T(n) = O(f(n))
+T(n) = O(n³)
+
+                    ASSIGNMENT — 1
+                    Recursive Questions
+
+Q#1 T(n) = T(n/3) + 3 →A    ; T(1) = C1
+    
+    put n = n/3 in A 
+    T(n/3) = T(n/3²) + 3
+    put in A 
+    T(n) = T(n/3²) + 6 → B 
+    put n = n/3² in A 
+    T(n/3²) = T(n/3³) + 3 
+    put in B 
+    T(n) = T(n/3³) + 9
+    .
+    .
+    .
+    T(n) = T(n/3ᵏ) + 3k 
+    
+    assume n/3ᵏ = 1
+    n = 3ᵏ
+    k = log3n 
+    put 
+    T(n) = T(1) + 3log3n
+    T(n) = C1 + 3log3n
+    O(logn)
+
+    Basis case: n = 1
+    T(1) = C1 + 3(log3,1)
+    T(1) = C1 + 3(0)
+    T(1) = C1
+
+Q#2 T(n) = T(n-2) + n/2 → A ; T(0) = C1
+
+put n = n-2 in A 
+T(n-2) = T(n-4) + n-2/2
+put in A 
+T(n) = T(n-4) + (n-2/2) + (n/2) → B 
+put n = n-4 in A 
+T(n-4) = T(n-6) + n-4/2
+put in B 
+T(n) = T(n-6) + n-4/2 + n-2/2 + n/2
+.
+.  for(int i = 0; i <m-1;i++)
+.         cout<<n-2i/2;
+.
+.
+T(n) = T(n-2k) + n-k+2/2 + n-k+4/2 + n/2
+
+assume n-2k = 0
+       k = n/2 = m 
+
+            m-1
+T(n) = T(0) + Σ n-2i/2
+            i = 0
+
+                m-1
+T(n) = T(0) + 1/2 Σ(n-2i)
+                i=0
+                    m-1        m-1
+T(n) = T(0) + 1/2[    Σn    -    2Σ i     ]
+                    i = 0       i = 0
+
+                    m-1          m-1
+T(n) = T(0) + 1/2 [  Σ   mn  -      2 Σ  m(m-1)/2               ]
+                    i = 0           i = 0
+
+T(n) = T(0) + 1/2[mn - 2(m(m-1)/2)]
+T(n) = T(0) + 1/2[mn - m(m-1)]
+T(n) = T(0) + 1/2[n/2.n -n/2(n/2-1)]
+T(n) = T(0) + 1/2(n²/4 + n/2)
+T(n) = C1 + n²/8 + n/4
+
+O(n²)
+
+Basis case 
+
+T(0) = C1 
+
+
+Q#3     T(n) = 3T(n/3) + 2 ; T(1) = C1
+        put n = n/3 in A 
+        T(n/3) = 3T(3²) + 2
+        put in A 
+        T(n) = 3²T(n/3²) + 4 → B 
+        put n = n/3² in A 
+        T(n/3²) = 3T(n/3³) + 2
+        put in B 
+        T(n) = 3³T(n/3³) + 6
+        .
+        .
+        .
+        T(n) = 3ᵏT(n/3ᵏ) + 2k 
+
+        assume n/3ᵏ = 1
+               n = 3ᵏ
+                k = log3n
+        put 
+        T(n) = n.C1 + 2log3n
+        O(n)
+
+        Basis case 
+        T(1) = C1 
+
+Q#4 T(n) = T(n/2) + n² ; T(1) = C1
+    
+    Master Theorm aT(n/b) + O(nᵈ) a>0;b>1;d>=0
+    a = 1
+    b = 2
+    O(nᵈ) = n² = f(n)
+    d = 2
+
+    logba = log21 → 0 
+    2>0
+
+    T(n) = O(nᵈ)
+    since O(nᵈ) = f(n)
+    T(n) = O(f(n))
+    T(n) = O(n²)
+
+    
+Q#5 T(n) = 2T(n/4) + n^1/2 ; T(1) = C1
+
+    a = 2
+    b = 4
+    O(nᵈ) = n^1/2 = f(n)
+    d = 1/2
+    log4,2 = 0.5
+    0.5 = 0.5 
+    T(n) = O(nᵈlogn)
+    T(n) = O(√n.logn)
+
+Q#6 T(n) = T(n-1) + n²  ; T(0) = C1
+
+    put n = n-1 in A 
+    T(n-1) = T(n-2) + (n-1)² 
+    put in A 
+    T(n) = T(n-2) + (n-1)² + n² → B 
+    put n = n-2 in A 
+    T(n-2) = T(n-3) + (n-2)² 
+    put in B 
+    T(n) = T(n-3) + (n-2)² + (n-1)² + n²
+    .
+    .
+    .
+    T(n) = T(n-k) + (n-k+1)² + (n-k+2)² + n² 
+    assume n-k = 0 
+    T(n) = T(0) + n(n+1)(2n+1)/6
+    T(n) = C1 + (n²+n)(2n+1)/6
+    T(n) = C1 + 2n³/6 + n²/6 + 2n²/6 + n/6
+    O(n³)
+
+    Basis case 
+    T(0) = C1 
+
+Q#7 T(n) = T(n-1) + logn ; T(0) = C1
+
+    put n = n-1 put in A 
+    T(n-1) = T(n-2) + log(n-1)
+    put in A 
+    T(n) = T(n-2) + log(n-1) + logn → B 
+    put n = n-2 in A 
+    T(n-2) = T(n-3) + log(n-2)
+    put in B 
+    T(n) = T(n-3) + log(n-2) + log(n-1) + log(n)
+    .
+    .
+    .
+                    n
+    T(n) = T(n-k) + Σ logk
+                    k = 0
+    T(n) = C1 + Log2 + log1 + logn
+    T(n) = C1 + log(2x1x...xn)
+    T(n) = C1 + log(n!)
+
+    O(n!)
+    Basis case 
+    T(0) = C1
+    
+
+            PAST PAPERS
+    
+Q#1 T(N) = 3T(N/2) + N
+    a = 3
+    b = 2
+    O(nᵈ) = N = f(n)
+    d = 1 
+    log2,3
+    1<1.58
+
+    T(n) = O(n^logba)
+    T(n) = O(n^log2,3)
+    T(n) = O(n^1.58)
+
+Q#2    T(n) = {
+                C1  if n = 1
+                8T(n/2) + n² if n>1
+                }
+
+        appyling master theorem
+        a = 8
+        b = 2
+        O(nᵈ) = n² = f(n)
+        d = 2
+        logba → log2,8 = 3 
+        2<3
+
+        T(n) = O(n³) 
+    
+    
+Q#3 T(n) = 5T(n/5) + N^1/2
+
+    Applying Master Theorem 
+    a = 5
+    b = 5 
+    O(nᵈ) = n^1/2 = f(n)
+    d = 1/2
+
+    1/2<1
+
+    T(n) = O(n)
+    
+
+
+
+
